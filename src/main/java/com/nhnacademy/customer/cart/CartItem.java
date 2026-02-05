@@ -30,12 +30,12 @@ public class CartItem implements Serializable {
 
     public long getProductId() {
         // TODO#2-8 productId를 반환합니다.
-        return 0L;
+        return productId;
     }
 
     public int getQuantity() {
         // TODO#2-9 quantity를 반환합니다.
-        return 0;
+        return quantity;
     }
 
     // TODO#2-10 (productId, quantity)를 기준으로 객체 비교를 하기 위해 equals()를 구현합니다.
