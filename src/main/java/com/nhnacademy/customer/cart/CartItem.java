@@ -24,8 +24,12 @@ public class CartItem implements Serializable {
 
     public CartItem(long productId, int quantity) {
         // TODO#2-6 productId < 0 또는 quantity < 0이면 IllegalArgumentException이 발생합니다.
-
+        if(productId<0 || quantity<0){
+            throw new IllegalArgumentException();
+        }
         // TODO#2-7 productId, quantity를 초기화합니다.
+        this.productId = productId;
+        this.quantity = quantity;
     }
 
     public long getProductId() {
@@ -42,12 +46,16 @@ public class CartItem implements Serializable {
 
     @Override
     public boolean equals(Object o) {
-        return false;
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        CartItem cartItem = (CartItem) o;
+
+        return productId == cartItem.productId && quantity == cartItem.quantity;
     }
 
     // TODO#2-11 (productId, quantity)를 기준으로 hashCode()를 구현합니다.
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(productId, quantity);
     }
 }
