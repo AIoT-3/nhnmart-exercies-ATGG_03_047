@@ -10,6 +10,7 @@
  * +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
  */
 
+
 package com.nhnacademy.customer.generator;
 
 import com.devskiller.jfairy.Fairy;
