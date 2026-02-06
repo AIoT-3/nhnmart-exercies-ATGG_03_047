@@ -40,18 +40,24 @@ public class ThreadPool {
 
     public ThreadPool(int poolSize, Runnable runnable) {
         // TODO#8-1-2 Thread Pool Size < 0 이라면 IllegalArgumentException이 발생합니다.
-
+        if(poolSize <=0){
+            throw new IllegalArgumentException("poolsize는 0보다 커야합니다.");
+        }
 
         // TODO#8-1-3 runnable == null 이면 IllegalArgumentException이 발생합니다.
-
+        if(Objects.isNull(runnable)){
+            throw new IllegalArgumentException("runnable은 null일 수 없습니다.");
+        }
 
         // TODO#8-1-4 runnable이 Runnable의 구현체가 아니라면 IllegalArgumentException이 발생합니다.
-
+        if (!(runnable instanceof Runnable)) {
+            throw new IllegalArgumentException("Runnable 구현체가 아닙니다.");
+        }
 
         // TODO#8-1-5 poolSize, runnable, threadList 초기화
-        this.poolSize = 0;
-        this.runnable = null;
-        this.threadList = null;
+        this.poolSize = poolSize;
+        this.runnable = runnable;
+        this.threadList = new ArrayList<>(poolSize);
 
         createThread();
     }
@@ -61,12 +67,22 @@ public class ThreadPool {
           - Thread가 생성되는 과정은 동기화되어야 합니다.
           - mutex, semaphore, synchronized 등등.. 적절히 구현합니다.
         */
+        synchronized (this){
+            for (int i=0; i< poolSize; i++){
+                Thread thread = new Thread(runnable);
 
+                threadList.add(thread);
+            }
+        }
     }
 
     public synchronized void start(){
         // TODO#8-1-7 생성된 Thread를 시작합니다.
-
+        for (Thread thread : threadList){
+            if(thread.getState() == Thread.State.NEW){
+                thread.start();
+            }
+        }
     }
 
     public synchronized void stop(){
@@ -74,9 +90,20 @@ public class ThreadPool {
             - Thread가 종료되는 과정에서 동기화되어야 합니다.
             - 우선 모든 Thread interrupt 호출
          */
-
+        for (Thread thread : threadList){
+            if(thread.isAlive()){
+                thread.interrupt();
+            }
+        }
 
         // TODO#8-1-9 join()를 이용해서 모든 Thread가 종료될 때까지 대기 상태로 만듭니다.
-
+        for(Thread thread : threadList){
+            try{
+                thread.join();
+            }catch (InterruptedException e){
+                thread.currentThread().interrupt();
+                log.error("스레드 진입 인터럽트",e);
+            }
+        }
     }
 }
