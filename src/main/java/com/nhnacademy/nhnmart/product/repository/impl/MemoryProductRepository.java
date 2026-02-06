@@ -33,42 +33,53 @@ public class MemoryProductRepository implements ProductRepository {
     @Override
     public void save(Product product) {
         // TODO#6-4-1 Product 저장
-
+        if(Objects.isNull(product)){
+            throw new IllegalArgumentException("저장할 product는 null일 수 없습니다.");
+        }
+        productConcurrentMap.put(product.getId(),product);
     }
     @Override
     public Optional<Product> findById(long id) {
         // TODO#6-4-2 id에 해당되는 Product 조회
-        return null;
+        return Optional.ofNullable(productConcurrentMap.get(id));
     }
 
     @Override
     public void deleteById(long id) {
         // TODO#6-4-3 id에 해당하는 Product 삭제
-
+        productConcurrentMap.remove(id);
     }
 
     @Override
     public boolean existById(long id) {
         // TODO#6-4-4 id에 해당하는 Product 존재 여부를 체크해서 반환합니다.
-        return false;
+        return productConcurrentMap.containsKey(id);
     }
 
     @Override
     public long count() {
         // TODO#6-4-5 전체 Product 수 반환
-        return 0;
+        return productConcurrentMap.size();
     }
 
     @Override
     public int countQuantityById(long id) {
         // TODO#6-4-6 id에 해당되는 Product의 수량 반환(즉 재고 확인)
-        return 0;
+        Product product = productConcurrentMap.get(id);
+        if(product==null){
+            return 0;
+        }
+        return product.getQuantity();
     }
 
     @Override
     public void updateQuantityById(long id, int quantity) {
         // TODO#6-4-7 id에 해당되는 Product의 수량 변경
+        Product product = productConcurrentMap.get(id);
 
+        if(product==null){
+            throw new IllegalArgumentException("해당 id의 상ㅍ ㅜㅁ이 존재하지 않습니다. ID: "+id);
+        }
     }
 
 }

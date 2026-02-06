@@ -20,10 +20,11 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class ProductIdGenerator {
 
     // TODO#6-3-1 idGenerator를 0으로 초기화합니다.
-    private static AtomicLong idGenerator;
+    private static AtomicLong idGenerator = new AtomicLong(0);
 
     public static long getNewId(){
         // TODO#6-3-2 idGenerator를 1 증가시키고 반환합니다.
-        return  0L;
+        // incrementAndGet(): 현재 값에서 1을 더한 후 그 결과값을 반환합니다. (++i 와 유사)
+        return  idGenerator.incrementAndGet();
     }
 }
